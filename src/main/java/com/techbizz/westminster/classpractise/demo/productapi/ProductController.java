@@ -50,6 +50,12 @@ public class ProductController {
         return productService.addProduct(productRequest);
     }
 
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable int id) {
+        productService.deleteProduct(id);
+    }
+
     @GetMapping("/inherited")
     @ResponseStatus(HttpStatus.OK)
     public List<Product> inherited() {

@@ -10,27 +10,29 @@ import java.util.Optional;
 public class ProductService {
     private final List<Product> products = new ArrayList<>();
     private int nextId = 112;
+    private final ProductRepository productRepository;
+
+    public ProductService(ProductRepository productRepository) {
+        this.productRepository = productRepository;
+    }
 
     public List<Product> getAllProducts() {
         return products;
     }
 
     public Product getProductById(int id) {
-        return products.stream()
-                .filter(p -> p.getId() == id)
-                .findFirst()
+        return productRepository
+                .findById(id)
                 .orElseThrow(() -> new ProductNotFoundException(id));
     }
 
     public List<Product> findByName(String name) {
-        return products.stream()
-                .filter(p -> p.getName().contains(name)).toList();
+        return productRepository.findByName(name);
     }
 
     public Product addProduct(CreateProductRequest createProductRequest) {
         DigitalProduct dp = DigitalProduct.from(nextId++, createProductRequest);
-        products.add(dp);
-        return dp;
+        return productRepository.save(dp);
     }
 
     public List<Product> addGetInheritedProduct() {
@@ -52,17 +54,22 @@ public class ProductService {
         products.add(physicalProduct);
         return this.products;
     }
+
     public void deleteProduct(int id) {
-        products.removeIf(p -> p.getId() == id);
+        if (productRepository.findById(id).isEmpty()) {
+            throw new ProductNotFoundException(id);
+        }
+        productRepository.delete(id);
     }
 
     public void applyDiscounts(List<Product> products) {
         products.forEach(product -> {
-            if(product instanceof Discountable) {
+            if (product instanceof Discountable) {
                 ((Discountable) product).applyDiscount(0.10);
             }
         });
     }
+
     public List<Product> getDiscountedProducts() {
         return products;
     }
