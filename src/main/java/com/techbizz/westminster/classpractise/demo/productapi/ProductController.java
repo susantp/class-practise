@@ -50,6 +50,16 @@ public class ProductController {
         return productService.addProduct(productRequest);
     }
 
+    @PatchMapping("/{id}")
+    public ResponseEntity<Product> update(
+            @PathVariable int id,
+            @RequestBody UpdateProductRequest request
+    ) {
+        return ResponseEntity.ok(
+                productService.update(id, request)
+        );
+    }
+
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable int id) {

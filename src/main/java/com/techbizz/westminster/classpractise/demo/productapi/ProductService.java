@@ -17,7 +17,7 @@ public class ProductService {
     }
 
     public List<Product> getAllProducts() {
-        return products;
+        return productRepository.findAll();
     }
 
     public Product getProductById(int id) {
@@ -33,6 +33,13 @@ public class ProductService {
     public Product addProduct(CreateProductRequest createProductRequest) {
         DigitalProduct dp = DigitalProduct.from(nextId++, createProductRequest);
         return productRepository.save(dp);
+    }
+
+    public Product update(int id, UpdateProductRequest updateProductRequest) {
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException(id));
+
+        return productRepository.update(updateProductRequest.applyTo(product));
     }
 
     public List<Product> addGetInheritedProduct() {

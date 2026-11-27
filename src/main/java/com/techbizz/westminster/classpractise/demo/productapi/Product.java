@@ -7,7 +7,7 @@ public abstract class Product {
     private String name;
     private int qty;
     private boolean inStock;
-    private double unitPrice;
+    private Double unitPrice;
 
     private static int instanceCount = 0;
 
@@ -16,7 +16,7 @@ public abstract class Product {
         this(0, null, 0, false, 0.0);
     }
 
-    public Product(int id, String name, int qty, boolean inStock, double unitPrice) {
+    public Product(int id, String name, int qty, boolean inStock, Double unitPrice) {
         instanceCount++;
         this.id = id;
         this.name = name;
@@ -25,7 +25,7 @@ public abstract class Product {
         this.unitPrice = unitPrice;
     }
 
-    public double calculateTotal() {
+    public Double calculateTotal() {
         return this.qty * this.unitPrice;
     }
 
@@ -45,7 +45,7 @@ public abstract class Product {
         return this.inStock;
     }
 
-    public double getUnitPrice() {
+    public Double getUnitPrice() {
         return this.unitPrice;
     }
 
@@ -65,7 +65,7 @@ public abstract class Product {
         this.inStock = inStock;
     }
 
-    public void setUnitPrice(double unitPrice) {
+    public void setUnitPrice(Double unitPrice) {
         this.unitPrice = unitPrice;
     }
 

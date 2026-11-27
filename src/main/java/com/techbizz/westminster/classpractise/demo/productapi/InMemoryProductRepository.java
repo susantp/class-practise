@@ -1,5 +1,6 @@
 package com.techbizz.westminster.classpractise.demo.productapi;
 
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
@@ -39,7 +40,12 @@ public class InMemoryProductRepository implements ProductRepository {
     }
 
     @Override
-    public boolean delete(int id) {
-        return products.removeIf(p -> p.getId() == id);
+    public Product update(Product product) {
+        return null;
+    }
+
+    @Override
+    public void delete(int id) {
+        products.removeIf(p -> p.getId() == id);
     }
 }

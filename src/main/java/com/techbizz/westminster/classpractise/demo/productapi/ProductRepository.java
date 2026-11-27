@@ -8,5 +8,6 @@ public interface ProductRepository {
     List<Product> findByName(String name);
     Optional<Product> findById(int id);
     Product save(Product product);
-    boolean delete(int id);
+    public Product update(Product product);
+    void delete(int id);
 }

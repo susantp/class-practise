@@ -1,3 +1,17 @@
 spring:
   application:
-    name: demo
+    name: class-practice
+
+  datasource:
+    url: jdbc:sqlite:./database/products.sqlite
+    driver-class-name: org.sqlite.JDBC
+
+  sql:
+    init:
+      mode: always
+
+server:
+  port: ${SERVER_PORT:8080}
+
+product-repository:
+  type: ${REPOSITORY_TYPE:in-memory}

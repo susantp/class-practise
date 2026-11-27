@@ -5,9 +5,9 @@ public class DirtyDigitalProduct {
     private String name;
     private int qty;
     private boolean inStock;
-    private double unitPrice;
+    private Double unitPrice;
     private String downloadUrl;
-    private double fileSizeMB;
+    private Double fileSizeMB;
 
     public int getId() {
         return this.id;
@@ -25,7 +25,7 @@ public class DirtyDigitalProduct {
         return this.inStock;
     }
 
-    public double getUnitPrice() {
+    public Double getUnitPrice() {
         return this.unitPrice;
     }
 
@@ -33,7 +33,7 @@ public class DirtyDigitalProduct {
         return this.downloadUrl;
     }
 
-    public double getFileSizeMB() {
+    public Double getFileSizeMB() {
         return this.fileSizeMB;
     }
 }

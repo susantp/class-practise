@@ -2,19 +2,19 @@
 class Product {
 - id : Long
 - name : String
-- price : double
+- price : Double
 + getName() : String
-+ getPrice() : double
++ getPrice() : Double
 }
 class DigitalProduct {
 - downloadUrl : String
-- fileSizeMB : double
+- fileSizeMB : Double
 + getDownloadUrl() : String
 }
 class PhysicalProduct {
-- weightKg : double
+- weightKg : Double
 - dimensions : String
-+ getWeightKg() : double
++ getWeightKg() : Double
 }
 ' <|-- is the inheritance arrow. The PARENT goes on the left.
 Product <|-- DigitalProduct

@@ -2,30 +2,30 @@
 abstract class Product {
 - id : Long
 - name : String
-- price : double
+- price : Double
 + getName() : String
-+ getPrice() : double
++ getPrice() : Double
 {abstract} + getSummary(): String
 }
 class DigitalProduct {
 - downloadUrl : String
-- fileSizeMB : double
+- fileSizeMB : Double
 + getDownloadUrl() : String
 + getSummary(): String
-+ applyDiscount(double rate): void
++ applyDiscount(Double rate): void
 + getSummary(): String
 }
 class PhysicalProduct {
-- weightKg : double
+- weightKg : Double
 - dimensions : String
-+ getWeightKg() : double
++ getWeightKg() : Double
 + getSummary(): String
-+ applyDiscount(double rate): void
++ applyDiscount(Double rate): void
 + getSummary(): String
 }
 interface Discountable {
-+ applyDiscount(double rate): void
-+ getDiscountedPrice(): double
++ applyDiscount(Double rate): void
++ getDiscountedPrice(): Double
 }
 Product <|-- DigitalProduct
 Product <|-- PhysicalProduct
