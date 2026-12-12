@@ -1,8 +1,12 @@
-package uk.ac.westminster.productapi;
+package uk.ac.westminster.productapi.controllers;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import uk.ac.westminster.productapi.CreateProductRequest;
+import uk.ac.westminster.productapi.Product;
+import uk.ac.westminster.productapi.services.ProductService;
+import uk.ac.westminster.productapi.UpdateProductRequest;
 
 import java.util.ArrayList;
 import java.util.List;

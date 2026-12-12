@@ -1,6 +1,7 @@
-package uk.ac.westminster.productapi;
+package uk.ac.westminster.productapi.services;
 
 import org.springframework.stereotype.Service;
+import uk.ac.westminster.productapi.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,9 +11,11 @@ public class ProductService {
     private final List<Product> products = new ArrayList<>();
     private int nextId = 112;
     private final ProductRepository productRepository;
+    private final Utilities utilities;
 
-    public ProductService(ProductRepository productRepository) {
+    public ProductService(ProductRepository productRepository, Utilities utilities) {
         this.productRepository = productRepository;
+        this.utilities = utilities;
     }
 
     public List<Product> getAllProducts() {
@@ -31,6 +34,9 @@ public class ProductService {
 
     public Product addProduct(CreateProductRequest createProductRequest) {
         DigitalProduct dp = DigitalProduct.from(nextId++, createProductRequest);
+        String pName = dp.getName();
+        String allCaps = utilities.allCaps(pName);
+        dp.setName(allCaps);
         return productRepository.save(dp);
     }
 
